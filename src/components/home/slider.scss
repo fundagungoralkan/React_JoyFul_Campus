@@ -1,0 +1,30 @@
+// @use: Bu, başka bir SASS dosyasındaki içeriği mevcut dosyaya içe aktarmak için kullanılan bir yönergedir.
+
+
+@use "../../styles/mixins" as m;
+@use "../../styles/variables" as v;
+
+$slider-img-height: calc(100vh - 110px);
+
+.slider {    //  slider.jsx'deki className 'slider' oldugu icin boyle baslatik. bu className'i biz verdik.
+  img {
+    height: $slider-img-height;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .carousel-caption {   // yazilar 'carosel-caption' icerisinde (h3 ve p )
+    top: 50%;
+    bottom: auto;
+    text-align: center;
+    width: 70%;
+    color: v.$color2;
+    @include m.transform(translateY(-50%));
+
+    @media(min-width: 768px){
+        width: 40%;
+        text-align: left;
+    }
+    
+  }
+}

@@ -1,0 +1,41 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.course-card {
+  height: 100% !important;
+
+  // Kart içindeki .card-body sınıfına ait stil tanımları.
+  .card-body {
+    // İçeriği dikey (vertical) sıralayan ve aralarında boşluk bırakan düzen.
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; // Kartın yüksekliğini tam ekran yapma komutu.
+
+    .card-title { // Kart başlığına ait stil tanımları.
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+         // Kart alt başlığına ait stil tanımları.
+    .card-subtitle {
+      // Metin rengini stil değişkeninden al, 
+     // içeriği iki kenara doğru (sağa-sola) sırala,
+    // elemanları dikey (vertical) olarak ortala.
+      color: v.$color1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .image {
+      overflow: hidden;    // İçeriği gizleyen ve içindeki img etiketine geçiş efekti ekleyen stil.
+      img {
+        @include m.transition(transform 0.5s); // Yardımcı fonksiyon ile geçiş efekti (transition) tanımlama.
+        &:hover { // Resmin üzerine gelindiğinde belirli bir efekt uygulama.
+          @include m.transform(scale(1.5) rotate(5deg)); // Yardımcı fonksiyon ile dönme ve büyütme efekti tanımlama.
+        }
+      }
+    }
+  }
+}

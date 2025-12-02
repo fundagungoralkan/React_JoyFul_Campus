@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@import "./variables"; // olusturdugumuz _variable.scss dosyasini import ettik .
+@import "bootstrap/scss/bootstrap"; // node modules icindeki bootstrap > css>bootstrap
+@import "primereact/resources/themes/bootstrap4-light-blue/theme.css";
+
+
+body{
+    color: $color2;  // tum sayfalardaki ana yazi rengi 
+}
+
+a{
+    text-decoration: none !important;
+}
+
+
+.p-multiselect{
+    width:100%;
+    padding-top:0.5rem;
+    padding-bottom:0.5rem;
+    margin-bottom:1rem
+}
